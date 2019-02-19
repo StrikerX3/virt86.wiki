@@ -1,0 +1,4 @@
+Welcome to the virt86 wiki!
+
+virt86 is a hypervisor platform abstraction framework that provides a common C++ interface to major hardware-assisted x86 virtualization platforms such as [Intel HAXM](https://github.com/intel/haxm), [Microsoft Windows Hypervisor Platform](https://docs.microsoft.com/en-us/virtualization/api/), [KVM](https://www.linux-kvm.org/page/Main_Page) and [Hypervisor.Framework](https://developer.apple.com/documentation/hypervisor).
+
