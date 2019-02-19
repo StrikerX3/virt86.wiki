@@ -30,7 +30,7 @@ auto& kvmPlatform = virt86::kvm::KvmPlatform::Instance();
 auto& whpxPlatform = virt86::whpx::WhpxPlatform::Instance();
 ```
 
-or one of the factories:
+or you can use one of the factories:
 ```cpp
 // Use the first available platform
 // (not guaranteed to be successfully initialized!)
