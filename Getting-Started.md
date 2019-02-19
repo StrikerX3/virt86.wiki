@@ -81,7 +81,7 @@ The virtual processors will be automatically created and initialized as part of 
 
 ## Mapping memory to the guest
 
-Most guests require physical memory to work with. This can be accomplished by allocating a block of memory on the host system (aligned to the page size of 4 KiB) and mapping that block to a portion of the guest's physical address area.
+Most guests require physical memory to work with. In order to provide the virtual machine with physical memory, you'll first need to allocate a page-aligned block of memory on the host (using functions like `VirtualAlloc` or `aligned_alloc`) and then map it to an arbitrary portion of the guest's physical address area. The `VirtualMachine` class defines two methods for mapping physical memory: `MapGuestMemory` and `MapGuestMemoryLarge`. The difference between the two is that the former can map memory ranges up to 4 GiB, while the latter can map ranges larger than 4 GiB. (NOTE: Once issue [#8](https://github.com/StrikerX3/virt86/issues/8) is fixed, this difference will no longer exist.)
 
 TODO: Continue this section
 
