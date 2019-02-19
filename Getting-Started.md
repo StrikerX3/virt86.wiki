@@ -51,7 +51,7 @@ A `Platform` by itself is not very useful. In order to get any virtualization wo
 ## Creating and using `VirtualMachine`s
 
 Having a `Platform` in hand, it's easy to create a virtual machine. The method `Platform::CreateVM()` does just that. It takes two arguments:
-- `VirtualMachine \*\*`: a pointer to a `VirtualMachine *` variable where the virtual machine will be created.
+- `VirtualMachine **`: a pointer to a `VirtualMachine *` variable where the virtual machine will be created.
 - `VMSpecifications`: the specifications of the virtual machine.
 
 Within the `VMSpecifications` (defined in `virt86/vm/specs.hpp`) struct you'll find various parameters such as the set of extended VM exits to enable or a list of custom CPUID responses. Most of them depend on being supported by the platform, and may be ignored if the platform doesn't support them.
