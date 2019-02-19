@@ -30,6 +30,13 @@ auto& kvmPlatform = virt86::kvm::KvmPlatform::Instance();
 auto& whpxPlatform = virt86::whpx::WhpxPlatform::Instance();
 ```
 
+or one of the factories:
+```cpp
+// Use the first available platform
+// (not guaranteed to be successfully initialized!)
+auto& platform = virt86::PlatformFactories[0]();
+```
+
 `Platform`s cannot be assigned to variables -- their copy and move constructors are deleted. You may, however, use a reference such as `virt86::Platform&` or `auto&`.
 
 This is the only place you will need to know about the underlying hypervisor platform. All other usages are abstract (to the extent allowed by leaky abstractions) and will never refer to specific features of individual platforms.
