@@ -4,4 +4,4 @@ virt86 is a hypervisor platform abstraction framework that provides a common C++
 
 See more details about supported platforms and features [here](https://github.com/StrikerX3/virt86/wiki/Supported-Platforms-and-Features).
 
-Go to [Getting Started]() to learn how virt86 works and get it up and running in your project.
+Go to [Getting Started](https://github.com/StrikerX3/virt86/wiki/Getting-Started) to learn how virt86 works and get it up and running in your project.
