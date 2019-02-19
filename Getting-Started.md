@@ -47,7 +47,7 @@ Before you can use a platform, you'll need to check if it was properly initializ
 - `PlatformInitStatus::Unsupported`: The platform is unsupported on the host machine likely because the host CPU lacks certain features required by the hypervisor.
 - `PlatformInitStatus::Failed`: Initialization failed for another reason, which may include issues with the driver.
 
-For example, HAXM may be available on all platforms, but it requires [the driver](https://github.com/intel/haxm/releases) to be installed and running on the system. If virt86 cannot find the driver, it will return `PlatformInitStatus::Unavailable`.
+For example, HAXM may be available on all platforms, but it requires [the driver](https://github.com/intel/haxm/releases) to be installed and running on the system. If virt86 cannot find the driver, `GetInitStatus()` will return `PlatformInitStatus::Unavailable`.
 
 You might be interested in checking the platform's [feature set](https://github.com/StrikerX3/virt86/wiki/Supported-Platforms-and-Features#feature-matrix) before moving on. You can do so with the `Platform::GetFeatures()` method, which returns a struct indicating the features supported by the platform and the host's CPU.
 
