@@ -13,13 +13,15 @@ Each of these components is modeled as a class: `Platform`, `VirtualMachine` and
 
 ## Using the library
 
-The `virt86/virt86.hpp` header is the entry point of the library. TODO
+The `virt86/virt86.hpp` header is the entry point of the library. Include it in your application to gain access to all of virt86's features.
+
+All virt86 library code resides in the `virt86` namespace. Platform-specific code resides in their own namespaces under `virt86`, such as `virt86::haxm` for HAXM or `virt86::kvm` for KVM.
 
 ## Getting a Platform
 
-TODO
+virt86 supports four major hypervisor platforms, but not all of them are available on your system. To help with that, the `virt86/virt86.hpp` header selectively includes the available platforms and exposes a fixed-size array of factory functions named `virt86::PlatformFactories` that can be used to retrieve their instances. Alternatively, you can check for the presence of preprocessor macros `VIRT86_HAXM_AVAILABLE`, `VIRT86_HVF_AVAILABLE`, `VIRT86_KVM_AVAILABLE` or  `VIRT86_WHPX_AVAILABLE`, which are defined and set to 1 if the respective platform is present, and undefined if not.
 
-The `virt86/virt86.hpp` header includes all platforms available on your system, which can be accessed through their singleton instance methods:
+Once you knwo which platform to use, you'll want to get their singleton instance. All platforms expose their instances through the static method `Instance()`:
 
 ```cpp
 auto& haxmPlatform = virt86::haxm::HaxmPlatform::Instance();
@@ -30,4 +32,24 @@ auto& whpxPlatform = virt86::whpx::WhpxPlatform::Instance();
 
 `Platform`s cannot be assigned to variables -- their copy and move constructors are deleted. You may, however, use a reference such as `virt86::Platform&` or `auto&`.
 
-Additionally, the header defines a global array of functions named `virt86::PlatformFactories` which contains every platform available on your system. Invoke the factories without arguments to produce an instance of `virt86::Platform` to use in your application.
+This is the only place you will need to know about the underlying hypervisor platform. All other usages are abstract (to the extent allowed by leaky abstractions) and will never refer to specific features of individual platforms.
+
+Before you can use a platform, you'll need to check if it was properly initialized by checking the result of `Platform::GetInitStatus()`. It can be one of the following outcomes:
+- `PlatformInitStatus::OK`: The platform was initialized successfully and is ready to be used.
+- `PlatformInitStatus::Unavailable`: The platform is unavailable, possibly because the driver is not installed or stopped.
+- `PlatformInitStatus::Unsupported`: The platform is unsupported on the host machine likely because the CPU lacks certain features required by the hypervisor.
+- `PlatformInitStatus::Failed`: Initialization failed for another reason, which could include issues with the driver.
+
+For example, HAXM may be available on all platforms, but it requires [the driver](https://github.com/intel/haxm/releases) to be installed and running on the system. If virt86 cannot find the driver, it will return `PlatformInitStatus::Unavailable`.
+
+You might be interested in checking the platform's [feature set](https://github.com/StrikerX3/virt86/wiki/Supported-Platforms-and-Features#feature-matrix) before moving on. You can do so with the `Platform::GetFeatures()` method, which returns a struct indicating the features supported by the platform and the host's CPU.
+
+For more information on platforms, feel free to read the `virt86/platform/platform.hpp` header file.
+
+A `Platform` by itself is not very useful. In order to get any virtualization work done, you'll need to create virtual machines, and `Platform`s provide the method for doing that.
+
+## Creating and using Virtual Machines
+
+Having a `Platform` in hand, it's easy to create a virtual machine.
+
+TODO: Continue
