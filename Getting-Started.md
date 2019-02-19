@@ -6,7 +6,7 @@ Make sure to follow the instructions in the [README file](https://github.com/Str
 
 virt86 exposes three major components:
 - **Platform**: the entry point of a virtualization platform's functionality. You can check if the platform was initialized successfully or not, query the platform's capabilities and manage virtual machines.
-- **Virtual Machine**: the top-level entity of a virtualization platform. Contains one or more virtual processor, zero or more host memory areas mapped to guest physical addresses and I/O handlers.
+- **Virtual Machine**: the top-level entity of a virtualization platform. Contains one or more virtual processors, zero or more host memory areas mapped to guest physical addresses and I/O handlers.
 - **Virtual Processor**: the main component of a virtual machine that does the actual work. Virtual processors expose their state to the user, including almost all virtual registers.
 
 Each of these components is modeled as a class: `Platform`, `VirtualMachine` and `VirtualProcessor`, respectively. The sections below describe how to use them.
