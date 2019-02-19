@@ -50,14 +50,21 @@ A `Platform` by itself is not very useful. In order to get any virtualization wo
 
 ## Creating and using `VirtualMachine`s
 
-Having a `Platform` in hand, it's easy to create a virtual machine. The method `Platform::CreateVM()` does just that. It takes two arguments:
-- `VirtualMachine **`: a pointer to a `VirtualMachine *` variable where the virtual machine will be created.
-- `VMSpecifications`: the specifications of the virtual machine.
+Having a `Platform` in hand, it's easy to create a virtual machine. The method `Platform::CreateVM()` does just that. It takes a `VMSpecifications` which describes the specifications of the virtual machine.
 
-Within the `VMSpecifications` (defined in `virt86/vm/specs.hpp`) struct you'll find various parameters such as the set of extended VM exits to enable or a list of custom CPUID responses. Most of them depend on being supported by the platform, and may be ignored if the platform doesn't support them.
+Within that struct (defined in `virt86/vm/specs.hpp`) you'll find various parameters such as the set of extended VM exits to enable or a list of custom CPUID responses. Most of them depend on being supported by the platform, and may be ignored if the platform doesn't support them.
 
-The most important parameter is the number of processors. A virtual machine cannot be created with zero processors. The virtual processors are created along with the virtual machine.
+The most important parameter is the number of processors. A virtual machine cannot be created with zero processors.
 
-The `CreateVM` method returns `true` if the virtual machine was succesfully created and updates the pointer to refer to the newly created `VirtualMachine` object. **Do not `delete` this pointer!** Use `Platform::FreeVM()` instead to destroy a virtual machine. (See issue [#5](https://github.com/StrikerX3/virt86/issues/5) for a discussion on how to solve this problem.)
+The `CreateVM` method returns a populated `std::optional` if the virtual machine was succesfully created. A typical usage pattern for the result of this method looks like this:
+```cpp
+auto opt_vm = platform.CreateVM(specs);
+if (!opt_vm) {
+    // Virtual machine creation failed
+    return;
+}
+auto& vm = opt_vm->get();
+// vm is ready for use
+```
 
 TODO: Continue
