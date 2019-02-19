@@ -63,7 +63,7 @@ Within that struct (defined in `virt86/vm/specs.hpp`) you'll find various parame
 
 The most important parameter is the number of processors. A virtual machine cannot be created with zero processors.
 
-The `CreateVM` method returns a populated `std::optional` if the virtual machine was succesfully created. A typical usage pattern for the result of this method looks like this:
+The `CreateVM` method returns a populated `std::optional` if the virtual machine was succesfully created. A typical pattern for creating a virtual machine looks like this:
 ```cpp
 VMSpecifications specs = { 0 };
 specs.numProcessors = 1;
