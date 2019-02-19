@@ -15,9 +15,9 @@ Each of these components is modeled as a class: `Platform`, `VirtualMachine` and
 
 The `virt86/virt86.hpp` header is the entry point of the library. Include it in your application to gain access to all of virt86's features.
 
-All virt86 library code resides in the `virt86` namespace. Platform-specific code resides in their own namespaces under `virt86`, such as `virt86::haxm` for HAXM or `virt86::kvm` for KVM.
+All virt86 library code resides in the `virt86` namespace. Platform-specific code resides in their own namespaces under `virt86`, such as `virt86::haxm` for HAXM or `virt86::kvm` for KVM. From now on, this guide will omit the namespace when referring to types defined in it for brevity and clarity.
 
-## Getting a Platform
+## Getting a `Platform`
 
 virt86 supports four major hypervisor platforms, but not all of them are available on your system. To help with that, the `virt86/virt86.hpp` header selectively includes the available platforms and exposes a fixed-size array of factory functions named `virt86::PlatformFactories` that can be used to retrieve their instances. Alternatively, you can check for the presence of preprocessor macros `VIRT86_HAXM_AVAILABLE`, `VIRT86_HVF_AVAILABLE`, `VIRT86_KVM_AVAILABLE` or  `VIRT86_WHPX_AVAILABLE`, which are defined and set to 1 if the respective platform is present, and undefined if not.
 
@@ -48,8 +48,16 @@ For more information on platforms, feel free to read the `virt86/platform/platfo
 
 A `Platform` by itself is not very useful. In order to get any virtualization work done, you'll need to create virtual machines, and `Platform`s provide the method for doing that.
 
-## Creating and using Virtual Machines
+## Creating and using `VirtualMachine`s
 
-Having a `Platform` in hand, it's easy to create a virtual machine.
+Having a `Platform` in hand, it's easy to create a virtual machine. The method `Platform::CreateVM()` does just that. It takes two arguments:
+- `VirtualMachine \*\*`: a pointer to a `VirtualMachine *` variable where the virtual machine will be created.
+- `VMSpecifications`: the specifications of the virtual machine.
+
+Within the `VMSpecifications` (defined in `virt86/vm/specs.hpp`) struct you'll find various parameters such as the set of extended VM exits to enable or a list of custom CPUID responses. Most of them depend on being supported by the platform, and may be ignored if the platform doesn't support them.
+
+The most important parameter is the number of processors. A virtual machine cannot be created with zero processors. The virtual processors are created along with the virtual machine.
+
+The `CreateVM` method returns `true` if the virtual machine was succesfully created and updates the pointer to refer to the newly created `VirtualMachine` object. **Do not `delete` this pointer!** Use `Platform::FreeVM()` instead to destroy a virtual machine. (See issue [#5](https://github.com/StrikerX3/virt86/issues/5) for a discussion on how to solve this problem.)
 
 TODO: Continue
