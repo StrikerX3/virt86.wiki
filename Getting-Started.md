@@ -72,10 +72,14 @@ auto& vm = opt_vm->get();
 
 TODO: Continue
 - Map GPA ranges
-- I/O callbacks
-- Quick notes about querying dirty pages
 - Get the `VirtualProcessor`s
 
 ## Managing `VirtualProcessor`s
 
 TODO: Write this section
+
+- Run the CPU
+- Parse result
+- Read/write registers, physical and linear memory
+- Define I/O callbacks (and note that they can be changed at any time)
+- Query dirty pages
