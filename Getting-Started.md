@@ -58,6 +58,9 @@ The most important parameter is the number of processors. A virtual machine cann
 
 The `CreateVM` method returns a populated `std::optional` if the virtual machine was succesfully created. A typical usage pattern for the result of this method looks like this:
 ```cpp
+VMSpecifications specs = { 0 };
+specs.numProcessors = 1;
+// Set other specifications here as desired
 auto opt_vm = platform.CreateVM(specs);
 if (!opt_vm) {
     // Virtual machine creation failed
@@ -68,3 +71,11 @@ auto& vm = opt_vm->get();
 ```
 
 TODO: Continue
+- Map GPA ranges
+- I/O callbacks
+- Quick notes about querying dirty pages
+- Get the `VirtualProcessor`s
+
+## Managing `VirtualProcessor`s
+
+TODO: Write this section
