@@ -45,7 +45,7 @@ Before you can use a platform, you'll need to check if it was properly initializ
 - `PlatformInitStatus::OK`: The platform was initialized successfully and is ready to be used.
 - `PlatformInitStatus::Unavailable`: The platform is unavailable, possibly because the driver is not installed or stopped.
 - `PlatformInitStatus::Unsupported`: The platform is unsupported on the host machine likely because the host CPU lacks certain features required by the hypervisor.
-- `PlatformInitStatus::Failed`: Initialization failed for another reason, which could include issues with the driver.
+- `PlatformInitStatus::Failed`: Initialization failed for another reason, which may include issues with the driver.
 
 For example, HAXM may be available on all platforms, but it requires [the driver](https://github.com/intel/haxm/releases) to be installed and running on the system. If virt86 cannot find the driver, it will return `PlatformInitStatus::Unavailable`.
 
