@@ -77,9 +77,13 @@ auto& vm = opt_vm->get();
 // vm is ready for use
 ```
 
-TODO: Continue
-- Map GPA ranges
-- Get the `VirtualProcessor`s
+The virtual processors will be automatically created and initialized as part of the virtual machine's initialization process. They can be retrieved with `VirtualMachine::GetVirtualProcessor(index)`, where `index` is 0-based. You'll learn more about virtual processors later in this guide. For now, lets focus on other major features provided by `VirtualMachine`s.
+
+## Mapping memory to the guest
+
+One of the most useful features of a virtual machine is the ability to map host memory blocks to the guest's physical memory area. This provides the guest with actual physical memory to work with which is shared with the host.
+
+TODO: Continue this section
 
 ## Managing `VirtualProcessor`s
 
