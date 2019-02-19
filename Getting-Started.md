@@ -81,7 +81,7 @@ The virtual processors will be automatically created and initialized as part of 
 
 ## Mapping memory to the guest
 
-One of the most useful features of a virtual machine is the ability to map host memory blocks to the guest's physical memory area. This provides the guest with actual physical memory to work with which is shared with the host.
+Most guests require physical memory to work with. This can be accomplished by allocating a block of memory on the host system (aligned to the page size of 4 KiB) and mapping that block to a portion of the guest's physical address area.
 
 TODO: Continue this section
 
