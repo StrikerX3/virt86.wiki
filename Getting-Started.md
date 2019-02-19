@@ -83,3 +83,4 @@ TODO: Write this section
 - Read/write registers, physical and linear memory
 - Define I/O callbacks (and note that they can be changed at any time)
 - Query dirty pages
+- Play around with hardware and software breakpoints and single stepping
