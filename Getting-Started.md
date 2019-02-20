@@ -173,7 +173,7 @@ Be aware that if you leave the registers in an invalid state, the virtual proces
 
 The set of registers supported by virt86 is defined by the `enum class Reg` and the register value is stored in a `RegValue` (both defined in `virt86/vp/regs.hpp`). The latter is an union of various different types that match the register value structures. In order to read the GDTR, for example, you'll pass `Reg::GDTR` and a reference to a `RegValue` object where the value will be stored to `VirtualProcessor::RegRead`. The GDTR is a table register, so the value will be stored in the `table` field of the union, which contains the `base` and `limit` fields.
 
-The `VirtualProcessor` class also provides access to the x87 control registers through the `Get/SetFPUControl` methods, and the MXCSR control and status register through the `Get/SetMXCSR` pair. The corresponding data structures are defined in virt86/vp/fpregs.hpp`
+The `VirtualProcessor` class also provides access to the x87 control registers through the `Get/SetFPUControl` methods, and the MXCSR control and status register through the `Get/SetMXCSR` pair, as well as the MXCSR_MASK through similarly named methods. The corresponding data structures are defined in virt86/vp/fpregs.hpp`
 
 Likewise, MSRs can be manipulated through the `Get/SetMSR` pair for individual registers, and `Get/SetMSRs` for bulk access.
 
