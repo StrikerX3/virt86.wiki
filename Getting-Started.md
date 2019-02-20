@@ -212,7 +212,26 @@ The `VirtualMachine` class contains two methods for managing the dirty page bitm
 
 ## Debugging the guest
 
-TODO
+The final set of features we're going to cover in this guide is guest debugging. When a platform supports guest debugging, the following operations are available on a `VirtualProcessor`:
+- Single stepping
+- Enabling and disabling software breakpoints (INT 3)
+- Setting and clearing hardware breakpoints (debug registers)
+
+### Single stepping
+
+The simplest of the guest debugging features. All you need to do is invoke `Step()` instead of `Run()` on your virtual processor. The CPU will run only one instruction and the VM exit reason will be `VMExitReason::SoftwareBreakpoint`, unless some other event occurred.
+
+### Enabling and disabling software breakpoints
+
+This feature can be enabled by invoking `EnableSoftwareBreakpoints(true)` on a virtual processor. If the guest code attempts to execute the `INT 3` instruction while software breakpoints are enabled, the VM will exit with `VMExitReason::SoftwareBreakpoint` and the instruction pointer will not move until the breakpoint is removed.
+
+A debugging software can use this feature to implement software breakpoints by first making a backup of a particular byte in guest memory, then writing the byte 0xCC to that location (corresponding to the `INT 3` instruction) and enabling software breakpoints. After running the virtual processor, if the VM exit reason indicated that a software breakpoint was hit, the debugging software can determine if the instruction pointer points to the location of one of its breakpoints. If it does, when the user decides to continue execution of the guest program, the debugger will write the original byte back, run a single step, write the `INT 3` instruction again and continue with normal execution (unless another software breakpoint was hit). When the user decides to remove the breakpoint, the byte can be reverted permanently.
+
+## Setting and clearing hardware breakpoints
+
+It is also possible to use hardware breakpoints via the debug registers. The `VirtualProcessor` class offers a method for conveniently setting up hardware breakpoints: `SetHardwareBreakpoints`. It takes a structure containing the specifications for all four possible hardware breakpoints and takes care of mapping its values into the corresponding DR# registers. When the virtual processor runs and hits one such breakpoint, the VM will exit with `VMExitReason::HardwareBreakpoint`
+
+For both software and hardware breakpoints, you can retrieve the last breakpoint address hit with the `GetBreakpointAddress` method. If a breakpoint was hit as of the most recent virtual processor execution, the method returns OK and fills in the address in the specified pointer, otherwise it returns `VPOperationStatus::BreakpointNeverHit`.
 
 ## The end
 
