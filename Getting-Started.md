@@ -87,7 +87,7 @@ Most guests require physical memory to work with. In order to provide the virtua
 
 Use `VirtualMachine::UnmapGuestMemory` to remove a portion of physical memory from the guest. Some platforms may allow you to partially unmap existing ranges, while others will only let you unmap entire regions, and there are platforms that don't support unmapping at all.
 
-You can also modify the memory protection flags of a given range. Again, this is an optional operation and for platforms that do support it, they may only allow you to modify entire ranges.
+You can also modify the memory protection flags of a given range using `VirtualMachine::SetGuestMemoryFlags`. Again, this is an optional operation and for platforms that do support it, they may only allow you to modify entire ranges.
 
 Guest physical memory can be managed at any time as long as no virtual processors are running. Attempting to manipulate physical memory while a virtual processor is running results in undefined behavior, which typically means a Blue Screen of Death or a kernel panic at best.
 
