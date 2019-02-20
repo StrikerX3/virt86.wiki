@@ -235,6 +235,8 @@ A debugging software can use this feature to implement software breakpoints by f
 
 It is also possible to use hardware breakpoints via the debug registers. The `VirtualProcessor` class offers a method for conveniently setting up hardware breakpoints: `SetHardwareBreakpoints`. It takes a structure containing the specifications for all four possible hardware breakpoints and takes care of mapping its values into the corresponding DR# registers. When the virtual processor runs and hits one such breakpoint, the VM will exit with `VMExitReason::HardwareBreakpoint`
 
+Once you're done working with hardware breakpoints, invoke the `VirtualProcessor::ClearHardwareBreakpoints()` method to reset the debug registers.
+
 For both software and hardware breakpoints, you can retrieve the last breakpoint address hit with the `GetBreakpointAddress` method. If a breakpoint was hit as of the most recent virtual processor execution, the method returns OK and fills in the address in the specified pointer, otherwise it returns `VPOperationStatus::BreakpointNeverHit`.
 
 ## The end
