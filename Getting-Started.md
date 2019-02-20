@@ -17,6 +17,8 @@ The `virt86/virt86.hpp` header is the entry point of the library. Include it in 
 
 All virt86 library code resides in the `virt86` namespace. Platform-specific code resides in their own namespaces under `virt86`, such as `virt86::haxm` for HAXM or `virt86::kvm` for KVM. From now on, this guide will omit the namespace when referring to types defined in it for brevity and clarity.
 
+The header files are thoroughly documented. If you want to know more about an specific feature, go ahead and open them. At the top of the file you'll find an overview of the file's contents and, in some cases, usage examples. The declarations are also well documented, so if you need to know something about a particular struct or method, go straight to their declaration.
+
 ## Getting a `Platform`
 
 virt86 supports four major hypervisor platforms, but not all of them are available on your system. To help with that, the `virt86/virt86.hpp` header selectively includes the available platforms and exposes a fixed-size array of factory functions named `virt86::PlatformFactories` that can be used to retrieve their instances. Alternatively, you can check for the presence of preprocessor macros `VIRT86_HAXM_AVAILABLE`, `VIRT86_HVF_AVAILABLE`, `VIRT86_KVM_AVAILABLE` or  `VIRT86_WHPX_AVAILABLE`, which are defined and set to 1 if the respective platform is present, and undefined if not.
