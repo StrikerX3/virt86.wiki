@@ -243,4 +243,4 @@ For both software and hardware breakpoints, you can retrieve the last breakpoint
 
 This covers the most important features of virt86 and should give you a firm grasp on how to use the library.
 
-Have fun coding with virt86!
+Have fun using virt86!
