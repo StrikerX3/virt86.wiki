@@ -85,7 +85,7 @@ The virtual processors will be automatically created and initialized as part of 
 
 Most guests require physical memory to work with. In order to provide the virtual machine with physical memory, you'll first need to allocate a page-aligned block of memory on the host (using functions like `VirtualAlloc` or `aligned_alloc`) and then map it to an arbitrary portion of the guest's physical address area using the `VirtualMachine::MapGuestMemory` method. You'll need to specify the base physical address and the size of the guest memory area to be mapped, as well as a pointer to the page-aligned host memory block, and a set of flags for the memory range. These flags include the typical read/write/execute permissions and a special flag to enable dirty page tracking on platforms that support it. You'll learn more about this feature later in the guide.
 
-Use `VirtualMachine::UnmapGuestMemory` to remove a portion of physical memory from the guest. Some platforms may allow you to partially unmap existing ranges, while others will only let you unmap entire regions, and there are yet other platforms that don't support unmapping at all.
+Use `VirtualMachine::UnmapGuestMemory` to remove a portion of physical memory from the guest. Some platforms may allow you to partially unmap existing ranges, while others will only let you unmap entire regions, and there are platforms that don't support unmapping at all.
 
 You can also modify the memory protection flags of a given range. Again, this is an optional operation and for platforms that do support it, they may only allow you to modify entire ranges.
 
