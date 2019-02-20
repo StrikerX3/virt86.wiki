@@ -146,7 +146,7 @@ void Emulator::VPThreadFunction() {
             return;
         }
 
-        auto& exitInfo = m_vp.GetExitInfo();
+        auto& exitInfo = m_vp.GetVMExitInfo();
         switch (exitInfo.reason) {
         case VMExitReason::HLT:
             // Handle HLT
