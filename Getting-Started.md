@@ -206,6 +206,8 @@ using MMIOReadFunc = uint64_t(*)(uint64_t address, size_t size);
 using MMIOWriteFunc = void(*)(uint64_t address, size_t size, uint64_t value);
 ```
 
+While you can certainly register I/O callbacks at any time, a well-designed application will only set the handlers once at virtual machine creation time and manage I/O from there.
+
 ## Checking the dirty page bitmap
 
 One optional feature that can provide a boost to performance for certain applications is the ability to retrieve the dirty page bitmap of a portion of physical memory. The dirty page bitmap consists of a bitfield where each bit represents a single 4 KiB page and, when set, indicates that data in that particular page has been modified. This aids applications in locating changes in memory very quickly when they need to synchronize memory areas from system memory to devices, particularly when dealing with systems that have an Unified Memory Architecture (UMA), where the guest's physical memory is shared with the GPU (a common feature of modern video game consoles).
