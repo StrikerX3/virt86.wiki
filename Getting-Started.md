@@ -179,7 +179,7 @@ Likewise, MSRs can be manipulated through the `Get/SetMSR` pair for individual r
 
 ## Reading and writing GDT/IDT/LDT entries
 
-The `Get/SetGDTEntry`, `Get/SetIDTEntry` and `Get/SetLDTEntry` methods will access the guest's physical memory and take into account the values of the GDTR, IDTR and LDTR registers. These are provided mostly for convenience and testing purposes, since the guest will not appreciate having their state modified externally.
+The `Get/SetGDTEntry`, `Get/SetIDTEntry` and `Get/SetLDTEntry` methods will access the guest's physical memory and take into account the values of the GDTR, IDTR and LDTR registers in order to retrieve the corresponding entries. These are provided mostly for convenience and testing purposes, since the guest will not appreciate having their state modified externally.
 
 ## Accessing guest physical and linear memory
 
