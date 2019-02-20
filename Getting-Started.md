@@ -187,9 +187,9 @@ Physical memory can be directly accessed through the buffer pointers provided to
 
 The virtual machine object can also be used to read and write to guest linear memory with `LMemRead` and `LMemWrite`. Those methods take into account the current CPU paging mode and the relevant data structures in memory as well as the value of the CR3 register if paging is enabled. They support all paging modes available so far:
 - No paging (when CR0.PG = 0), in which case linear addresses are translated directly to physical addresses;
-- 32-bit paging (when CR0.PG = 1 and CR4.PAE = 0), where paging goes through at most two levels: PDEs and PTEs;
-- PAE paging (when CR0.PG = 1, CR4.PAE = 1 and EFER.LME = 0), where paging goes through at most three levels: PDPTEs, PDEs and PTEs; and
-- 4-level paging (when CR0.PG = 1, CR4.PAE = 1 and EFER.LME = 1), where paging goes through at most four levels: PML4Es, PDPTEs, PDEs and PTEs.
+- 32-bit paging (when CR0.PG = 1 and CR4.PAE = 0), where address translation goes through at most two levels: PDEs and PTEs;
+- PAE paging (when CR0.PG = 1, CR4.PAE = 1 and EFER.LME = 0), where address translation goes through at most three levels: PDPTEs, PDEs and PTEs; and
+- 4-level paging (when CR0.PG = 1, CR4.PAE = 1 and EFER.LME = 1), where address translation goes through at most four levels: PML4Es, PDPTEs, PDEs and PTEs.
 
 You can also translate a linear address to a physical address using `LinearToPhysical`. This is, in fact, the same method used by the linear memory read and write methods to compute the physical addresses of the linear addresses.
 
