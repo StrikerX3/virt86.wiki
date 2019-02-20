@@ -163,15 +163,46 @@ The `virt86/vp/vp.hpp` header file specifies the `VirtualProcessor` class. Now, 
 
 ## Accessing registers
 
-TODO
+One of the most powerful features of a hypervisor is the ability to manipulate the virtual processor's registers. virt86's `VirtualProcessor` class has a set of methods for reading and writing registers: `RegRead`, `RegWrite` and `RegCopy`. The first two are self-explanatory, while the third copies the value from a register to another register. All three methods come in two variants: one for individual registers, one for bulk operations.
+
+Some platforms provide mechanisms to optimize bulk reads and writes; virt86 takes advantage of them when available. Other platforms may only provide access to the entire CPU register state, in which case virt86 will cache the entire state and refresh them only when registers are accessed through one of these methods, and the virtual processor state is only modified if a register was modified.
+
+Be aware that if you leave the registers in an invalid state, the virtual processor will fail to run and usually exit with `VMExitReason::Error`.
+
+The set of registers supported by virt86 is defined by the `enum class Reg` and the register value is stored in a `RegValue` (both defined in `virt86/vp/regs.hpp`). The latter is an union of various different types that match the register value structures. In order to read the GDTR, for example, you'll pass `Reg::GDTR` and a reference to a `RegValue` object where the value will be stored. The GDTR is a table register, so the value will be stored in `table`, which contains the `base` and `limit` fields.
+
+The `VirtualProcessor` class also provides access to the x87 control registers through the `Get/SetFPUControl` methods, and the MXCSR control and status register through the `Get/SetMXCSR` pair. The corresponding data structures are defined in virt86/vp/fpregs.hpp`
+
+Likewise, MSRs can be manipulated through the `Get/SetMSR` pair for individual registers, and `Get/SetMSRs` for bulk access.
+
+## Reading and writing GDT/IDT/LDT entries
+
+The `Get/SetGDTEntry`, `Get/SetIDTEntry` and `Get/SetLDTEntry` methods will access the guest's physical memory and take into account the values of the GDTR, IDTR and LDTR registers. These are provided mostly for convenience and testing purposes, since the guest will not appreciate having their state modified externally.
 
 ## Accessing guest physical and linear memory
 
-TODO
+Physical memory can be directly accessed through the buffer pointers provided to the virtual machine's memory mapping method, but the virtual machine object also provides a pair of methods to read and write to physical memory using the guest's address mappings, which eliminates the need to do pointer arithmetic on the buffers: `MemRead` and `MemWrite`.
+
+The virtual machine object can also be used to read and write to guest linear memory with `LMemRead` and `LMemWrite`. Those methods take into account the current CPU paging mode and the relevant data structures in memory as well as the value of the CR3 register if paging is enabled. They support all paging modes available so far:
+- No paging (when CR0.PG = 0), in which case linear addresses are translated directly to physical addresses;
+- 32-bit paging (when CR0.PG = 1 and CR4.PAE = 0), where paging goes through at most two levels: PDEs and PTEs;
+- PAE paging (when CR0.PG = 1, CR4.PAE = 1 and EFER.LME = 0), where paging goes through at most three levels: PDPTEs, PDEs and PTEs; and
+- 4-level paging (when CR0.PG = 1, CR4.PAE = 1 and EFER.LME = 1), where paging goes through at most four levels: PML4Es, PDPTEs, PDEs and PTEs.
+
+You can also translate a linear address to a physical address using `LinearToPhysical`. This is, in fact, the same method used by the linear memory read and write methods to compute the physical addresses of the linear addresses.
 
 ## Handling I/O and MMIO
 
-TODO
+In order to handle I/O and MMIO operations, the virtual machine exposes a set of methods to register I/O callbacks: `RegisterIORead/WriteCallback` and `RegisterMMIORead/WriteCallback`. The callbacks are invoked automatically when an I/O or MMIO operation is executed by a virtual processor. If a `nullptr` callback is specified, a default no-op handler is used instead.
+
+The callback functions are defined as follows:
+```cpp
+using IOReadFunc = uint32_t(*)(uint16_t port, size_t size);
+using IOWriteFunc = void(*)(uint16_t port, size_t size, uint32_t value);
+
+using MMIOReadFunc = uint64_t(*)(uint64_t address, size_t size);
+using MMIOWriteFunc = void(*)(uint64_t address, size_t size, uint64_t value);
+```
 
 ## Checking the dirty page bitmap
 
@@ -180,6 +211,8 @@ One optional feature that can provide a boost to performance for certain applica
 The `VirtualMachine` class contains two methods for managing the dirty page bitmap: `QueryDirtyPages` and `ClearDirtyPages`. The first is used to retrieve and clear the dirty bitmap of a given region of memory. The second clears the region without retrieving the bitmap. The bitmap array must be large enough to contain all the bits of the specified physica memory range. The `bitmapSize` parameter is given in `uint64_t` units, that is, the size of the `uint64_t` array that will contain the bitmap.
 
 ## Debugging the guest
+
+TODO
 
 ## The end
 
