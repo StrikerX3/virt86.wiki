@@ -77,7 +77,7 @@ auto& vm = opt_vm->get();
 // vm is ready for use
 ```
 
-The virtual processors will be automatically created and initialized as part of the virtual machine's initialization process. They can be retrieved with `VirtualMachine::GetVirtualProcessor(index)`, where `index` is 0-based. You'll learn more about virtual processors later in this guide. For now, lets focus on other major features provided by `VirtualMachine`s. You can read the declaration of the `VirtualMachine` in `virt86/vm/vm.hpp`.
+The virtual processors will be automatically created and initialized as part of the virtual machine's initialization process. They can be retrieved with `VirtualMachine::GetVirtualProcessor(index)`, where `index` is 0-based. You'll learn more about virtual processors later in this guide. For now, lets focus on other major features provided by `VirtualMachine`s. You can find the declaration of the `VirtualMachine` class in `virt86/vm/vm.hpp`.
 
 ## Managing guest physical memory
 
@@ -91,21 +91,69 @@ Guest physical memory can be managed at any time as long as no virtual processor
 
 Always check the `Platform`'s features and the return code of these methods to be sure the operation worked.
 
-You now have enough tools under your belt to move on and begin the real work: running virtual processors.
+Now that you have enough tools under your belt, it's time to move on and begin the real work: running virtual processors.
 
 ## Managing `VirtualProcessor`s
 
-TODO: Write this section
+As explained earlier, a virtual machine is built with at least one virtual processor. In order to retrieve it, you should follow the same approach as creating a virtual machine:
 
-- Run the CPU
-- Parse result
-- Read/write registers, physical and linear memory
-- Define I/O callbacks (and note that they can be changed at any time)
-- Query dirty pages
-- Play around with hardware and software breakpoints and single stepping
+```cpp
+auto opt_vp = vm.GetVirtualProcessor(index);
+if (!opt_vp) {
+    // Virtual processor index is out of bounds
+    return;
+}
+auto& vp = opt_vp->get();
+```
+
+Since you already know the number of virtual processors when you created the VM, you can skip the check entirely as long as you know your index is not out of bounds:
+```cpp
+auto& vp = vm.GetVirtualProcessor(index)->get();
+```
+
+A virtual processor will be initialized to the standard 16-bit real mode reset vector, with CS:IP pointing to `F000:FFF0`, which corresponds to the physical memory address `FFFFFFF0`. In a typical machine, this is where the BIOS ROM resides. If you already set up some code in that area, you can already tell your virtual CPU to run by invoking `VirtualProcessor::Run()`. The method will return on a VM exit or error, but the return code won't tell you what the exit reason was. This information is available through `VirtualProcessor::GetVMExitInfo()`.
+
+There are several possible VM exit reasons, some of which must be explicitly enabled in the `VMSpecifications` in order to be used. They are defined in the `enum class VMExitReason`:
+- `Normal`: An uneventful VM exit, usually due to time slice expiration.
+- `Cancelled`: Only used with WHPX, indicates that CPU execution was cancelled to inject an interrupt. You can treat this like a normal VM exit. It is used internally for testing purposes.
+- `Interrupt`: Indicates that an interrupt window has opened. Again, this can be treated like a normal VM exit. Like `Cancelled`, it's used for tests.
+- `PIO`: VM exited to handle an IN or OUT instruction. I/O is handled by callbacks registered with the `VirtualMachine`, so this VM exit code is again purely informational.
+- `MMIO`: Like `PIO`, but for memory accesses. When the guest code attempts to access unmapped memory, the VM will exit with this reason. MMIO handlers will take care of the actual work.
+- `Step`: Single stepping completed successfully. You'll learn more about this VM exit on the guest debugging section below.
+- `SoftwareBreakpoint`: A software breakpoint was hit. This is also related to guest debugging.
+- `HardwareBreakpoint`: A hardware breakpoint was hit. This, too, is used with guest debugging.
+- `HLT`: The virtual CPU executed the `HLT` instruction. The instruction pointer will be located at the instruction following `HLT`.
+- `CPUID`: The virtual CPU executed the `CPUID` instruction. This must be explicitly enabled in the virtual machine's specifications by setting the `ExtendedVMExit::CPUID` flag in `extendedVMExits`.
+- `MSRAccess`: The virtual CPU is reading or writing an MSR. Enabled by the `ExtendedVMExit::MSRAccess` flag.
+- `Exception`: The virtual CPU raised an exception. Enabled by the `ExtendedVMExit::Exception` flag. The set of exceptions that may be captured are specified in `VMSpecifications::exceptionExits`. Some platforms may allow users to capture individual exceptions, while others will capture all-or-nothing.
+- `Shutdown`: The VM is shutting down. Only a few hypervisors return this code, so don't rely on it for detecting a system shutdown. The `HLT` exit code is more reliable and is supported by all hypervisors.
+- `Error`: An unrecoverable error ocurred within the virtual machine.
+- `Unhandled`: The VM exit reason returned by the hypervisor is unknown to the platform adapter. This may happen if the user installs a newer driver which provides new VM exit codes not handled by virt86.
+
+A reasonable design for a program that can run multiple virtual processors in a virtual machine will contain one thread for each virtual processor pinned to individual host processors running a loop that constantly executes `Run()` and checks the VM exit reason.
+
+The `virt86/vp/vp.hpp` header file specifies the `VirtualProcessor` class. Now, let's move on to other features provided by virtual processors and virtual machines.
+
+## Accessing registers
+
+TODO
+
+## Accessing guest physical and linear memory
+
+TODO
+
+## Handling I/O and MMIO
+
+TODO
 
 ## Checking the dirty page bitmap
 
-One optional feature that can provide a boost to performance for certain applications is the ability to retrieve the dirty page bitmap of a portion of physical memory. The dirty page bitmap consists of a bitfield where each bit represents a single 4 KiB page and, when set, indicates that data in that particular page has been modified. This aids applications in locating changes in memory very quickly when they need to synchronize memory areas from system memory to devices, particularly when dealing with systems that have an Unified Memory Architecture (UMA), where the guest's physical memory is shared with devices (a common feature of modern video game consoles).
+One optional feature that can provide a boost to performance for certain applications is the ability to retrieve the dirty page bitmap of a portion of physical memory. The dirty page bitmap consists of a bitfield where each bit represents a single 4 KiB page and, when set, indicates that data in that particular page has been modified. This aids applications in locating changes in memory very quickly when they need to synchronize memory areas from system memory to devices, particularly when dealing with systems that have an Unified Memory Architecture (UMA), where the guest's physical memory is shared with the GPU (a common feature of modern video game consoles).
 
 The `VirtualMachine` class contains two methods for managing the dirty page bitmap: `QueryDirtyPages` and `ClearDirtyPages`. The first is used to retrieve and clear the dirty bitmap of a given region of memory. The second clears the region without retrieving the bitmap. The bitmap array must be large enough to contain all the bits of the specified physica memory range. The `bitmapSize` parameter is given in `uint64_t` units, that is, the size of the `uint64_t` array that will contain the bitmap.
+
+## Debugging the guest
+
+## The end
+
+This covers the most important features of virt86 and should give you a firm grasp on how to use the library.
