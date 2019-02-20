@@ -221,7 +221,7 @@ The final set of features we're going to cover in this guide is guest debugging.
 
 ### Single stepping
 
-The simplest of the guest debugging features. All you need to do is invoke `Step()` instead of `Run()` on your virtual processor. The CPU will run only one instruction and the VM exit reason will be `VMExitReason::SoftwareBreakpoint`, unless some other event occurred.
+The simplest of the guest debugging features. All you need to do is invoke `Step()` instead of `Run()` on your virtual processor. The CPU will run only one instruction and the VM exit reason will be `VMExitReason::Step`, unless some other event occurred.
 
 ### Software breakpoints
 
