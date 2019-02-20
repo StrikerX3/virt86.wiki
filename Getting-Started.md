@@ -167,7 +167,7 @@ The `virt86/vp/vp.hpp` header file specifies the `VirtualProcessor` class. Now, 
 
 One of the most powerful features of a hypervisor is the ability to manipulate the virtual processor's registers. virt86's `VirtualProcessor` class has a set of methods for reading and writing registers: `RegRead`, `RegWrite` and `RegCopy`. The first two are self-explanatory, while the third copies the value from a register to another register. All three methods come in two variants: one for individual registers, one for bulk operations.
 
-Some platforms provide mechanisms to optimize bulk reads and writes; virt86 takes advantage of them when available. Other platforms may only provide access to the entire CPU register state, in which case virt86 will cache the entire state and refresh them only when registers are accessed through one of these methods, and the virtual processor state is only modified if a register was modified.
+Some platforms provide mechanisms to optimize bulk reads and writes; virt86 takes advantage of them when available. Other platforms may only provide access to the entire CPU register state, in which case virt86 will cache the entire state and refresh them only when registers are accessed through one of these methods, and the virtual processor state is only updated if a register was modified.
 
 Be aware that if you leave the registers in an invalid state, the virtual processor will fail to run and usually exit with `VMExitReason::Error`.
 
