@@ -130,7 +130,34 @@ There are several possible VM exit reasons, some of which must be explicitly ena
 - `Error`: An unrecoverable error ocurred within the virtual machine.
 - `Unhandled`: The VM exit reason returned by the hypervisor is unknown to the platform adapter. This may happen if the user installs a newer driver which provides new VM exit codes not handled by virt86.
 
-A reasonable design for a program that can run multiple virtual processors in a virtual machine will contain one thread for each virtual processor pinned to individual host processors running a loop that constantly executes `Run()` and checks the VM exit reason.
+A reasonable design for a program that can run multiple virtual processors in a virtual machine will contain one thread for each virtual processor pinned to individual host processors running a loop that constantly executes `Run()` and checks the VM exit reason. In code:
+
+```cpp
+void Emulator::VPThreadFunction() {
+    // m_running can be set to false to stop the thread
+    // m_vp is the VirtualProcessor reference
+    while (m_running) {
+        auto result = m_vp.Run();
+        if (result != VPExecutionStatus::OK) {
+            // The virtual processor failed to execute; send a signal to stop the entire emulator and exit thread
+            KillEmulator();
+            return;
+        }
+
+        auto& exitInfo = m_vp.GetExitInfo();
+        switch (exitInfo.reason) {
+        case VMExitReason::HLT:
+            // Handle HLT
+            break;
+        case VMExitReason::Error:
+            // The VM died; send a signal to stop the emulator and exit thread
+            KillEmulator();
+            return;
+        // ... and so on
+        }
+    }
+}
+```
 
 The `virt86/vp/vp.hpp` header file specifies the `VirtualProcessor` class. Now, let's move on to other features provided by virtual processors and virtual machines.
 
