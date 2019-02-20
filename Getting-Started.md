@@ -77,13 +77,21 @@ auto& vm = opt_vm->get();
 // vm is ready for use
 ```
 
-The virtual processors will be automatically created and initialized as part of the virtual machine's initialization process. They can be retrieved with `VirtualMachine::GetVirtualProcessor(index)`, where `index` is 0-based. You'll learn more about virtual processors later in this guide. For now, lets focus on other major features provided by `VirtualMachine`s.
+The virtual processors will be automatically created and initialized as part of the virtual machine's initialization process. They can be retrieved with `VirtualMachine::GetVirtualProcessor(index)`, where `index` is 0-based. You'll learn more about virtual processors later in this guide. For now, lets focus on other major features provided by `VirtualMachine`s. You can read the declaration of the `VirtualMachine` in `virt86/vm/vm.hpp`.
 
-## Mapping memory to the guest
+## Managing guest physical memory
 
-Most guests require physical memory to work with. In order to provide the virtual machine with physical memory, you'll first need to allocate a page-aligned block of memory on the host (using functions like `VirtualAlloc` or `aligned_alloc`) and then map it to an arbitrary portion of the guest's physical address area. The `VirtualMachine` class defines two methods for mapping physical memory: `MapGuestMemory` and `MapGuestMemoryLarge`. The difference between the two is that the former can map memory ranges up to 4 GiB, while the latter can map ranges larger than 4 GiB. (NOTE: Once issue [#8](https://github.com/StrikerX3/virt86/issues/8) is fixed, this difference will no longer exist.)
+Most guests require physical memory to work with. In order to provide the virtual machine with physical memory, you'll first need to allocate a page-aligned block of memory on the host (using functions like `VirtualAlloc` or `aligned_alloc`) and then map it to an arbitrary portion of the guest's physical address area using the `VirtualMachine::MapGuestMemory` method. You'll need to specify the base physical address and the size of the guest memory area to be mapped, as well as a pointer to the page-aligned host memory block, and a set of flags for the memory range. These flags include the typical read/write/execute permissions and a special flag to enable dirty page tracking on platforms that support it. You'll learn more about this feature later in the guide.
 
-TODO: Continue this section
+Use `VirtualMachine::UnmapGuestMemory` to remove a portion of physical memory from the guest. Some platforms may allow you to partially unmap existing ranges, while others will only let you unmap entire regions, and there are yet other platforms that don't support unmapping at all.
+
+You can also modify the memory protection flags of a given range. Again, this is an optional operation and for platforms that do support it, they may only allow you to modify entire ranges.
+
+Guest physical memory can be managed at any time as long as no virtual processors are running. Attempting to manipulate physical memory while a virtual processor is running results in undefined behavior, which typically means a Blue Screen of Death or a kernel panic at best.
+
+Always check the `Platform`'s features and the return code of these methods to be sure the operation worked.
+
+You now have enough tools under your belt to move on and begin the real work: running virtual processors.
 
 ## Managing `VirtualProcessor`s
 
@@ -95,3 +103,9 @@ TODO: Write this section
 - Define I/O callbacks (and note that they can be changed at any time)
 - Query dirty pages
 - Play around with hardware and software breakpoints and single stepping
+
+## Checking the dirty page bitmap
+
+One optional feature that can provide a boost to performance for certain applications is the ability to retrieve the dirty page bitmap of a portion of physical memory. The dirty page bitmap consists of a bitfield where each bit represents a single 4 KiB page and, when set, indicates that data in that particular page has been modified. This aids applications in locating changes in memory very quickly when they need to synchronize memory areas from system memory to devices, particularly when dealing with systems that have an Unified Memory Architecture (UMA), where the guest's physical memory is shared with devices (a common feature of modern video game consoles).
+
+The `VirtualMachine` class contains two methods for managing the dirty page bitmap: `QueryDirtyPages` and `ClearDirtyPages`. The first is used to retrieve and clear the dirty bitmap of a given region of memory. The second clears the region without retrieving the bitmap. The bitmap array must be large enough to contain all the bits of the specified physica memory range. The `bitmapSize` parameter is given in `uint64_t` units, that is, the size of the `uint64_t` array that will contain the bitmap.
