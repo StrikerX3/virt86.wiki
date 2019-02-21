@@ -197,13 +197,15 @@ You can also translate a linear address to a physical address using `LinearToPhy
 
 In order to handle I/O and MMIO operations, the virtual machine exposes a set of methods to register I/O callbacks: `RegisterIORead/WriteCallback` and `RegisterMMIORead/WriteCallback`. The callbacks are invoked automatically when an I/O or MMIO operation is executed by a virtual processor. If a `nullptr` callback is specified, a default no-op handler is used instead.
 
+You may also provide a context pointer through `RegisterIOContext`, which is passed down to registered callback handlers. The context pointer is usually a pointer to an instance of a class that your application uses to handle I/O, or to a context struct if your design is more C-like.
+
 The callback functions are defined as follows:
 ```cpp
-using IOReadFunc = uint32_t(*)(uint16_t port, size_t size);
-using IOWriteFunc = void(*)(uint16_t port, size_t size, uint32_t value);
+using IOReadFunc_t = uint32_t(*)(void *context, uint16_t port, size_t size);
+using IOWriteFunc_t = void(*)(void *context, uint16_t port, size_t size, uint32_t value);
 
-using MMIOReadFunc = uint64_t(*)(uint64_t address, size_t size);
-using MMIOWriteFunc = void(*)(uint64_t address, size_t size, uint64_t value);
+using MMIOReadFunc_t = uint64_t(*)(void *context, uint64_t address, size_t size);
+using MMIOWriteFunc_t = void(*)(void *context, uint64_t address, size_t size, uint64_t value);
 ```
 
 While you can certainly register I/O callbacks at any time, a well-designed application will only set the handlers once at virtual machine creation time and manage I/O from there.
