@@ -216,6 +216,8 @@ One optional feature that can provide a boost to performance for certain applica
 
 The `VirtualMachine` class contains two methods for managing the dirty page bitmap: `QueryDirtyPages` and `ClearDirtyPages`. The first is used to retrieve and clear the dirty bitmap of a given region of memory. The second clears the region without retrieving the bitmap. The bitmap array must be large enough to contain all the bits of the specified physical memory range. The `bitmapSize` parameter is given in `uint64_t` units, that is, the size of the `uint64_t` array that will contain the bitmap.
 
+Note that some platforms may not allow you to query the dirty bitmap of a smaller portion of a mapped GPA range. This is denoted by the feature `partialDirtyBitmap` being `false`. In that case, you will need to specify the full range of the mapped GPA range for the query.
+
 ## Debugging the guest
 
 The final set of features we're going to cover in this guide is guest debugging. When a platform supports guest debugging, the following operations are available on a `VirtualProcessor`:
