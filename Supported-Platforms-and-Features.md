@@ -27,16 +27,17 @@ The hypervisor platforms themselves support the following hardware-assisted virt
 
 These are the features exposed by each hypervisor platform:
 
-| Feature | `PlatformFeatures` field | HAXM | WHPX | KVM | HvF<sup>1</sup> |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| Unrestricted Guest<sup>2</sup> | `unrestrictedGuest` | ✔ | ✔ | ✔ | ? |
-| Extended Page Tables (EPT)<sup>2</sup> | `extendedPageTables` | ✔ | ✔ | ✔ | ? |
-| Guest debugging | `guestDebugging` | ✔ (7.3.0) | - | ✔ | ? |
-| Guest memory protection | `guestMemoryProtection` | ✔ (7.2.0) | ✔ | ✔ | ? |
-| Dirty page tracking | `dirtyPageTracking` | - | ✔ | ✔ ([#2](https://github.com/StrikerX3/virt86/issues/2)) | ? |
-| Large memory allocation (> 4 GiB) | `largeMemoryAllocation` | ✔ (7.1.0) | ✔ | ✔ | ? |
-| Partial GPA range unmapping | `partialUnmapping` | ✔ | ✔ (10.0.17763.0) | - | ? |
-| Extended VM exits | `extendedVMExits` | - | ✔<sup>3</sup> (10.0.17763.0) | ✔<sup>4</sup> | ? |
+| Feature<br>`PlatformFeatures` field | HAXM | WHPX | KVM | HvF<sup>1</sup> |
+| :--- | :---: | :---: | :---: | :---: |
+| Unrestricted Guest<sup>2</sup><br>`unrestrictedGuest` | ✔ | ✔ | ✔ | ? |
+| Extended Page Tables (EPT)<sup>2</sup><br>`extendedPageTables` | ✔ | ✔ | ✔ | ? |
+| Guest debugging<br>`guestDebugging` | ✔<br>(7.3.0) | - | ✔ | ? |
+| Guest memory protection<br>`guestMemoryProtection` | ✔<br>(7.2.0) | ✔ | ✔ | ? |
+| Dirty page tracking<br>`dirtyPageTracking` | - | ✔ | ✔ | ? |
+| Partial dirty bitmap querying<br>`partialDirtyBitmap` | - | ✔ | - | ? |
+| Large memory allocation (> 4 GiB)<br>`largeMemoryAllocation` | ✔<br>(7.1.0) | ✔ | ✔ | ? |
+| Partial GPA range unmapping<br>`partialUnmapping` | ✔ | ✔<br>(10.0.17763.0) | - | ? |
+| Extended VM exits<br>`extendedVMExits` | - | ✔<sup>3</sup><br>(10.0.17763.0) | ✔<sup>4</sup> | ? |
 
 <sup>1</sup> *virt86 does not implement an adapter for the Hypervisor.Framework yet. See issues [#1](https://github.com/StrikerX3/virt86/issues/1) and [#4](https://github.com/StrikerX3/virt86/issues/4).*  
 <sup>2</sup> *Depends on the capabilities of the host's CPU.*  
