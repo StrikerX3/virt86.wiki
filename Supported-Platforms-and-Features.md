@@ -33,8 +33,8 @@ These are the features exposed by each hypervisor platform:
 | Extended Page Tables (EPT)<sup>2</sup><br>`extendedPageTables` | ✔ | ✔ | ✔ | ? |
 | Guest debugging<br>`guestDebugging` | ✔<br>(7.3.0) | - | ✔ | ? |
 | Guest memory protection<br>`guestMemoryProtection` | ✔<br>(7.2.0) | ✔ | ✔ | ? |
-| Dirty page tracking<br>`dirtyPageTracking` | - | ✔ | ✔ | ? |
-| Partial dirty bitmap querying<br>`partialDirtyBitmap` | - | ✔ | - | ? |
+| Dirty page tracking<br>`dirtyPageTracking` | - | ✔<br>(10.0.17763.0) | ✔ | ? |
+| Partial dirty bitmap querying<br>`partialDirtyBitmap` | - | ✔<br>(10.0.17763.0) | - | ? |
 | Large memory allocation (> 4 GiB)<br>`largeMemoryAllocation` | ✔<br>(7.1.0) | ✔ | ✔ | ? |
 | Partial GPA range unmapping<br>`partialUnmapping` | ✔ | ✔<br>(10.0.17763.0) | - | ? |
 | Extended VM exits<br>`extendedVMExits` | - | ✔<sup>3</sup><br>(10.0.17763.0) | ✔<sup>4</sup> | ? |
