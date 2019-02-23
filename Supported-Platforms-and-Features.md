@@ -10,7 +10,7 @@ virt86 supports the following hypervisors and operating systems:
 | Hypervisor.Framework | - | - | ✔<sup>2</sup> |
 
 <sup>1</sup> *Windows Hypervisor Platform requires Windows 10 SDK 10.0.17134.0 or later.*  
-<sup>2</sup> *Mac OS X is currently unsupported. See issues [#1](https://github.com/StrikerX3/virt86/issues/1) and [#4](https://github.com/StrikerX3/virt86/issues/4).*
+<sup>2</sup> *Hypervisor.Framework support is under development. See issue [#1](https://github.com/StrikerX3/virt86/issues/1) and the [`hvf`](https://github.com/StrikerX3/virt86/tree/hvf) branch.*
 
 ## Virtualization platform technologies
 
