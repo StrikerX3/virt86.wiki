@@ -39,7 +39,7 @@ These are the features exposed by each hypervisor platform:
 | Partial GPA range unmapping<br>`partialUnmapping` | ✔ | ✔<br>(10.0.17763.0) | - | ? |
 | Extended VM exits<br>`extendedVMExits` | - | ✔<sup>3</sup><br>(10.0.17763.0) | ✔<sup>4</sup> | ? |
 
-<sup>1</sup> *virt86 does not implement an adapter for the Hypervisor.Framework yet. See issues [#1](https://github.com/StrikerX3/virt86/issues/1) and [#4](https://github.com/StrikerX3/virt86/issues/4).*  
+<sup>1</sup> *virt86 does not implement an adapter for the Hypervisor.Framework yet. See issue [#1](https://github.com/StrikerX3/virt86/issues/1).*  
 <sup>2</sup> *Depends on the capabilities of the host's CPU.*  
 <sup>3</sup> *VM exit on CPUID instruction, MSR access and CPU exception.*  
 <sup>4</sup> *VM exit on CPU exception only.*
