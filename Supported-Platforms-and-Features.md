@@ -4,7 +4,7 @@ virt86 supports the following hypervisors and operating systems:
 
 | | Windows | Linux | Mac OS X |
 | :--- | :---: | :---: | :---: |
-| Intel HAXM | ✔ | ✔ | ✔<sup>2</sup> |
+| Intel HAXM | ✔ | ✔ | ✔ |
 | Windows Hypervisor Platform | ✔<sup>1</sup> | - | - |
 | KVM | - | ✔ | - |
 | Hypervisor.Framework | - | - | ✔<sup>2</sup> |
