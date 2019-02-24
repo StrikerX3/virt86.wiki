@@ -31,10 +31,10 @@ These are the features exposed by each hypervisor platform:
 | :--- | :---: | :---: | :---: | :---: |
 | Unrestricted Guest<sup>2</sup><br>`unrestrictedGuest` | ✔ | ✔ | ✔ | ? |
 | Extended Page Tables (EPT)<sup>2</sup><br>`extendedPageTables` | ✔ | ✔ | ✔ | ? |
-| Guest debugging<br>`guestDebugging` | ✔<br>(7.3.0) | - | ✔ | ? |
+| Guest debugging<sup>a</sup><br>`guestDebugging` | ✔<br>(7.3.0) | - | ✔ | ? |
 | Guest memory protection<br>`guestMemoryProtection` | ✔<br>(7.2.0) | ✔ | ✔ | ? |
 | Dirty page tracking<br>`dirtyPageTracking` | - | ✔<br>(10.0.17763.0) | ✔ | ? |
-| Partial dirty bitmap querying<br>`partialDirtyBitmap` | - | ✔<br>(10.0.17763.0) | - | ? |
+| Partial dirty bitmap querying<sup>b</sup><br>`partialDirtyBitmap` | - | ✔<br>(10.0.17763.0) | - | ? |
 | Large memory allocation (> 4 GiB)<br>`largeMemoryAllocation` | ✔<br>(7.1.0) | ✔ | ✔ | ? |
 | Partial GPA range unmapping<br>`partialUnmapping` | ✔ | ✔<br>(10.0.17763.0) | - | ? |
 | Extended VM exits<br>`extendedVMExits` | - | ✔<sup>3</sup><br>(10.0.17763.0) | ✔<sup>4</sup> | ? |
@@ -45,3 +45,6 @@ These are the features exposed by each hypervisor platform:
 <sup>3</sup> *VM exit on CPUID instruction, MSR access and CPU exception.*  
 <sup>4</sup> *VM exit on CPU exception only.*  
 <sup>5</sup> *Also provides a list of supported CPUID responses and default values in `supportedCustomCPUIDs`.*
+
+<sup>a</sup> *Single stepping, software and hardware breakpoints.*
+<sup>b</sup> *Allows querying subsets of mapped GPA ranges. If dirty page tracking is supported but partial dirty bitmap querying is not, the hypervisor will only allow querying entire mapped GPA ranges.*
