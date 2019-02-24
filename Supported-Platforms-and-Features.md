@@ -46,5 +46,5 @@ These are the features exposed by each hypervisor platform:
 <sup>4</sup> *VM exit on CPU exception only.*  
 <sup>5</sup> *Also provides a list of supported CPUID responses and default values in `supportedCustomCPUIDs`.*
 
-<sup>a</sup> *Single stepping, software and hardware breakpoints.*
+<sup>a</sup> *Single stepping, software and hardware breakpoints.*  
 <sup>b</sup> *Allows querying subsets of mapped GPA ranges. If dirty page tracking is supported but partial dirty bitmap querying is not, the hypervisor will only allow querying entire mapped GPA ranges.*
