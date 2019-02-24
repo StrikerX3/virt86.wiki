@@ -32,7 +32,7 @@ These are the features exposed by each hypervisor platform:
 | Unrestricted Guest<sup>2</sup><br>`unrestrictedGuest` | ✔ | ✔ | ✔ | ? |
 | Extended Page Tables (EPT)<sup>2</sup><br>`extendedPageTables` | ✔ | ✔ | ✔ | ? |
 | Guest debugging<sup>a</sup><br>`guestDebugging` | ✔<br>(7.3.0) | - | ✔ | ? |
-| Guest memory protection<br>`guestMemoryProtection` | ✔<br>(7.2.0) | ✔ | ✔ | ? |
+| Guest memory protection<br>`guestMemoryProtection` | ✔<br>(7.2.0) | - | ✔ | ? |
 | Dirty page tracking<br>`dirtyPageTracking` | - | ✔<br>(10.0.17763.0) | ✔ | ? |
 | Partial dirty bitmap querying<sup>b</sup><br>`partialDirtyBitmap` | - | ✔<br>(10.0.17763.0) | - | ? |
 | Large memory allocation (> 4 GiB)<br>`largeMemoryAllocation` | ✔<br>(7.1.0) | ✔ | ✔ | ? |
