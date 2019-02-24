@@ -38,8 +38,10 @@ These are the features exposed by each hypervisor platform:
 | Large memory allocation (> 4 GiB)<br>`largeMemoryAllocation` | ✔<br>(7.1.0) | ✔ | ✔ | ? |
 | Partial GPA range unmapping<br>`partialUnmapping` | ✔ | ✔<br>(10.0.17763.0) | - | ? |
 | Extended VM exits<br>`extendedVMExits` | - | ✔<sup>3</sup><br>(10.0.17763.0) | ✔<sup>4</sup> | ? |
+| Custom CPUID responses<br>`customCPUIDs` | - | ✔<br>(10.0.17134.0) | ✔<sup>5</sup> | ? |
 
 <sup>1</sup> *virt86 does not implement an adapter for the Hypervisor.Framework yet. See issue [#1](https://github.com/StrikerX3/virt86/issues/1).*  
 <sup>2</sup> *Depends on the capabilities of the host's CPU.*  
 <sup>3</sup> *VM exit on CPUID instruction, MSR access and CPU exception.*  
-<sup>4</sup> *VM exit on CPU exception only.*
+<sup>4</sup> *VM exit on CPU exception only.*  
+<sup>5</sup> *Also provides a list of supported CPUID responses and default values in `supportedCustomCPUIDs`.*
