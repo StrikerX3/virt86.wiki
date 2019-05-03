@@ -36,6 +36,7 @@ These are the features exposed by each hypervisor platform:
 | Dirty page tracking<br>`dirtyPageTracking` | - | ✔<br>(10.0.17763.0) | ✔ | ? |
 | Partial dirty bitmap querying<sup>b</sup><br>`partialDirtyBitmap` | - | ✔<br>(10.0.17763.0) | - | ? |
 | Large memory allocation (> 4 GiB)<br>`largeMemoryAllocation` | ✔<br>(7.1.0) | ✔ | ✔ | ? |
+| GPA range aliasing<br>`memoryAliasing` | ✔ | ✔ | ✔ | ? |
 | Partial GPA range unmapping<br>`partialUnmapping` | ✔ | ✔<br>(10.0.17763.0) | - | ? |
 | Extended VM exits<br>`extendedVMExits` | - | ✔<sup>3</sup><br>(10.0.17763.0) | ✔<sup>4</sup> | ? |
 | Custom CPUID responses<br>`customCPUIDs` | - | ✔<br>(10.0.17134.0) | ✔<sup>5</sup> | ? |
