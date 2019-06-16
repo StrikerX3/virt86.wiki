@@ -27,19 +27,19 @@ The hypervisor platforms themselves support the following hardware-assisted virt
 
 These are the features exposed by each hypervisor platform:
 
-| Feature<br>`PlatformFeatures` field | HAXM | WHPX | KVM | HvF<sup>1</sup> |
-| :--- | :---: | :---: | :---: | :---: |
-| Unrestricted Guest<sup>2</sup><br>`unrestrictedGuest` | ✔ | ✔ | ✔ | ? |
-| Extended Page Tables (EPT)<sup>2</sup><br>`extendedPageTables` | ✔ | ✔ | ✔ | ? |
-| Guest debugging<sup>a</sup><br>`guestDebugging` | ✔<br>(7.3.0) | - | ✔ | ? |
-| Guest memory protection<br>`guestMemoryProtection` | ✔<br>(7.2.0) | - | ✔ | ? |
-| Dirty page tracking<br>`dirtyPageTracking` | - | ✔<br>(10.0.17763.0) | ✔ | ? |
-| Partial dirty bitmap querying<sup>b</sup><br>`partialDirtyBitmap` | - | ✔<br>(10.0.17763.0) | - | ? |
-| Large memory allocation (> 4 GiB)<br>`largeMemoryAllocation` | ✔<br>(7.1.0) | ✔ | ✔ | ? |
-| GPA range aliasing<br>`memoryAliasing` | ✔ | ✔ | ✔ | ? |
-| Partial GPA range unmapping<br>`partialUnmapping` | ✔ | ✔<br>(10.0.17763.0) | - | ? |
-| Extended VM exits<br>`extendedVMExits` | - | ✔<sup>3</sup><br>(10.0.17763.0) | ✔<sup>4</sup> | ? |
-| Custom CPUID responses<br>`customCPUIDs` | - | ✔<br>(10.0.17134.0) | ✔<sup>5</sup> | ? |
+| Feature<br>`PlatformFeatures` field | virt86<br>version | HAXM | WHPX | KVM | HvF<sup>1</sup> |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Unrestricted Guest<sup>2</sup><br>`unrestrictedGuest` | 1.0.0 | ✔ | ✔ | ✔ | ? |
+| Extended Page Tables (EPT)<sup>2</sup><br>`extendedPageTables` | 1.0.0 | ✔ | ✔ | ✔ | ? |
+| Guest debugging<sup>a</sup><br>`guestDebugging` | 1.0.0 | ✔<br>(7.3.0) | - | ✔ | ? |
+| Guest memory protection<br>`guestMemoryProtection` | 1.0.0 | ✔<br>(7.2.0) | - | ✔ | ? |
+| Dirty page tracking<br>`dirtyPageTracking` | 1.0.0 | - | ✔<br>(10.0.17763.0) | ✔ | ? |
+| Partial dirty bitmap querying<sup>b</sup><br>`partialDirtyBitmap` | 1.0.0 | - | ✔<br>(10.0.17763.0) | - | ? |
+| Large memory allocation (> 4 GiB)<br>`largeMemoryAllocation` | 1.0.0 | ✔<br>(7.1.0) | ✔ | ✔ | ? |
+| GPA range aliasing<br>`memoryAliasing` | 1.0.1 | ✔ | ✔ | ✔ | ? |
+| Partial GPA range unmapping<br>`partialUnmapping` | 1.0.0 | ✔ | ✔<br>(10.0.17763.0) | - | ? |
+| Extended VM exits<br>`extendedVMExits` | 1.0.0 | - | ✔<sup>3</sup><br>(10.0.17763.0) | ✔<sup>4</sup> | ? |
+| Custom CPUID responses<br>`customCPUIDs` | 1.0.0 | - | ✔<br>(10.0.17134.0) | ✔<sup>5</sup> | ? |
 
 <sup>1</sup> *virt86 does not implement an adapter for the Hypervisor.Framework yet. See issue [#1](https://github.com/StrikerX3/virt86/issues/1).*  
 <sup>2</sup> *Depends on the capabilities of the host's CPU.*  
