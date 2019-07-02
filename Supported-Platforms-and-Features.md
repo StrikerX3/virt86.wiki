@@ -40,6 +40,7 @@ These are the features exposed by each hypervisor platform:
 | Partial GPA range unmapping<br>`partialUnmapping` | 1.0.0 | ✔ | ✔<br>(10.0.17763.0) | - | ? |
 | Extended VM exits<br>`extendedVMExits` | 1.0.0 | - | ✔<sup>3</sup><br>(10.0.17763.0) | ✔<sup>4</sup> | ? |
 | Custom CPUID responses<br>`customCPUIDs` | 1.0.0 | - | ✔<br>(10.0.17134.0) | ✔<sup>5</sup> | ? |
+| Guest TSC scaling and virtual offset<br>`guestTSCScaling` | 1.2.0 | - | ✔<br>(Insider Preview 19H2) | - | ? |
 
 <sup>1</sup> *virt86 does not implement an adapter for the Hypervisor.Framework yet. See issue [#1](https://github.com/StrikerX3/virt86/issues/1).*  
 <sup>2</sup> *Depends on the capabilities of the host's CPU.*  
