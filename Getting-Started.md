@@ -179,7 +179,7 @@ Likewise, MSRs can be manipulated through the `Get/SetMSR` pair for individual r
 
 ## Determining CPU modes
 
-You may wish to know the current execution and paging modes of the virtual CPU. The method `GetExecutionMode` returns a `CPUExecutionMode` indicating if the CPU is currently in real-address, protected, PAE or IA-32e mode, based on the current state of the CR0.PE, RFLAGS.VM and EFER.LMA bits. Similarly, you can determine the current paging mode with `GetPagingMode` that returns a `CPUPagingMode` based on the CR0.PG, CR4.PAE and EFER.LME bits.
+You may wish to know the current execution and paging modes of the virtual CPU. The method `GetExecutionMode` returns a `CPUExecutionMode` indicating if the CPU is currently in real-address, virtual-8086, protected or IA-32e mode, based on the current state of the CR0.PE, RFLAGS.VM and EFER.LMA bits. Similarly, you can determine the current paging mode with `GetPagingMode` that returns a `CPUPagingMode` based on the CR0.PG, CR4.PAE and EFER.LME bits.
 
 ## Reading and writing GDT and IDT entries
 
