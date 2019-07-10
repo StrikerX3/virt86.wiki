@@ -177,9 +177,15 @@ The `VirtualProcessor` class also provides access to the x87 control registers t
 
 Likewise, MSRs can be manipulated through the `Get/SetMSR` pair for individual registers, and `Get/SetMSRs` for bulk access.
 
-## Reading and writing GDT/IDT/LDT entries
+## Determining CPU modes
 
-The `Get/SetGDTEntry`, `Get/SetIDTEntry` and `Get/SetLDTEntry` methods will access the guest's physical memory and take into account the values of the GDTR, IDTR and LDTR registers in order to retrieve the corresponding entries. These are provided mostly for convenience and testing purposes, since the guest will not appreciate having their state modified externally.
+You may wish to know the current execution and paging modes of the virtual CPU. The method `GetExecutionMode` returns a `CPUExecutionMode` indicating if the CPU is currently in real-address, protected, PAE or IA-32e mode, based on the current state of the CR0.PE, RFLAGS.VM and EFER.LMA bits. Similarly, you can determine the current paging mode with `GetPagingMode` that returns a `CPUPagingMode` based on the CR0.PG, CR4.PAE and EFER.LME bits.
+
+## Reading and writing GDT and IDT entries
+
+GDT and IDT entries can be manipulated through the `Get/SetGDTEntry` and `Get/SetIDTEntry` methods. These methods will access the guest's physical memory and take into account the values of the GDTR and IDTR registers in order to retrieve the corresponding entries. You may also use `ReadSegment` to read the parameters of a segment based on its selector and the current state of the guest.
+
+These methods are provided mostly for convenience and testing purposes, since the guest will not appreciate having their state modified externally.
 
 ## Accessing guest physical and linear memory
 
