@@ -153,7 +153,7 @@ void Emulator::VPThreadFunction() {
             break;
         case VMExitReason::Error:
             // The VM crashed; send a signal to stop the emulator and exit thread
-            StoppEmulator();
+            StopEmulator();
             return;
         // ... and so on
         }
