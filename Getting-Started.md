@@ -142,7 +142,7 @@ void Emulator::VPThreadFunction() {
         auto result = m_vp.Run();
         if (result != VPExecutionStatus::OK) {
             // The virtual processor failed to execute; send a signal to stop the entire emulator and exit thread
-            KillEmulator();
+            StopEmulator();
             return;
         }
 
@@ -152,8 +152,8 @@ void Emulator::VPThreadFunction() {
             // Handle HLT
             break;
         case VMExitReason::Error:
-            // The VM died; send a signal to stop the emulator and exit thread
-            KillEmulator();
+            // The VM crashed; send a signal to stop the emulator and exit thread
+            StoppEmulator();
             return;
         // ... and so on
         }
